@@ -9,3 +9,11 @@ Share your dashboard here!
 [Interactive Example](https://snapshot.raintank.io/dashboard/snapshot/5VN61YByVVA2f14dGNPSHNEa6Bu0IAJG)
 
 [Download JSON](https://gist.github.com/dustin/f1b611fb39bee215aeb5731847f0b652)
+
+## Neurocis' Starlink Statistics Dashboard
+
+This is the original dashboard that used to be noted in the README file, moved here because the README was getting a bit cluttered:
+
+This one is checked into the repository [here](https://github.com/sparky8512/starlink-grpc-tools/blob/c35588d01fd9a0169a819a20c261702f07332c37/GrafanaDashboard%20-%20Starlink%20Statistics.json) as `GrafanaDashboard - Starlink Statistics.json` which can be imported to get some charts like:
+
+![image](https://user-images.githubusercontent.com/945191/104257179-ae570000-5431-11eb-986e-3fedd04bfcfb.png)
