@@ -17,3 +17,10 @@ This is the original dashboard that used to be noted in the README file, moved h
 This one is checked into the repository [here](https://github.com/sparky8512/starlink-grpc-tools/blob/main/dashboards/GrafanaDashboard%20-%20Starlink%20Statistics.json) as `GrafanaDashboard - Starlink Statistics.json` which can be imported to get some charts like:
 
 ![image](https://user-images.githubusercontent.com/945191/104257179-ae570000-5431-11eb-986e-3fedd04bfcfb.png)
+
+## Simple Dashboard & Docker Compose config
+
+[starlink-mon](https://github.com/rzzldzzl/starlink-mon)
+
+[starlink-stats.json](https://raw.githubusercontent.com/rzzldzzl/starlink-mon/main/config/grafana/provisioning/dashboards/starlink_stats.json)
+![image](https://github.com/rzzldzzl/starlink-mon/raw/main/images/Screen%20Shot%202022-04-21%20at%203.34.12%20PM.png)
