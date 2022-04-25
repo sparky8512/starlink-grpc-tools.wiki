@@ -24,4 +24,4 @@ This one is checked into the repository [here](https://github.com/sparky8512/sta
 * [starlink-grpc-tools](https://github.com/sparky8512/starlink-grpc-tools), InfluxDB, & Grafana  
 
 [starlink-stats.json](https://raw.githubusercontent.com/rzzldzzl/starlink-mon/main/config/grafana/provisioning/dashboards/starlink_stats.json)
-![image](https://github.com/rzzldzzl/starlink-mon/raw/main/images/Screen%20Shot%202022-04-21%20at%203.34.12%20PM.png)
+![image](https://github.com/rzzldzzl/starlink-mon/raw/main/images/ScreenShot_1.png)
