@@ -23,7 +23,7 @@ Note that the list of `.proto` files that need to be processed may shrink or gro
 
 ## Using extract_protoset.py
 
-The `extract_protoset.py` script can be used in place of `grpcurl` to get the protoset file used in the prior section. Usage for that case is simple:
+The `extract_protoset.py` script can be used in place of `grpcurl` to get the protoset file used in the prior section. Note that this script does require `yagrc` to be installed, contrary to the recommendation in the prior section. Usage for this case is simple:
 ```shell script
 python3 extract_protoset.py -v .
 ```
