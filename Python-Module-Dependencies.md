@@ -1,4 +1,4 @@
-This page describes in detail the external Python module dependencies required by the starlink-grpc-tools scripts. It is not necessary to know this information to run the scripts, as you can just run the install command listed in the README file.
+This page describes in detail the external Python module dependencies required by the starlink-grpc-tools scripts. It is not necessary to know this information to run the scripts, as you can just run the install command listed in the README file. Or, if you just want the commands to run for each specific bit of functionality without having to read through piles of background documentation, see [the section below](#tldr).
 
 # Required Python modules
 
@@ -16,3 +16,38 @@ The scripts that use [InfluxDB](https://www.influxdata.com/products/influxdb/) f
 The `dish_obstruction_map.py` script requires the `pypng` Python package. Information about how to install that can be found at https://pypng.readthedocs.io/en/latest/png.html#installation-and-overview
 
 Note that the Python package versions available from various Linux distributions (ie: installed via `apt-get` or similar) tend to run a bit behind those available to install via `pip`. While the distro packages should work OK as long as they aren't extremely old, they may not work as well as the later versions.
+
+## TL;DR
+
+The documents linked in the prior section generally just boil down to a `pip install` command for each package.
+
+For base functionality, including the text and sqlite output, using reflection to get the protocol definitions (recommended):
+```shell script
+pip install grpcio>=1.12.0 protobuf>=3.6.0 yagrc>=1.1.1
+```
+
+For base functionality using [manually generated protocol modules](https://github.com/sparky8512/starlink-grpc-tools/wiki/gRPC-Protocol-Modules) (not recommended, but may be appropriate for some use cases):
+```shell script
+pip install grpcio>=1.12.0 protobuf>=3.6.0 grpcio-tools>=1.20.0
+```
+however, `grpcio-tools` is not needed for the script run time, only to generate the protocol modules.
+
+For `dish_grpc_influx.py`:
+```shell script
+pip install influxdb>=5.3.1
+```
+
+For `dish_grpc_influx2.py`:
+```shell script
+pip install influxdb_client>=1.23.0
+```
+
+For `dish_grpc_mqtt.py`:
+```shell script
+pip install paho-mqtt>=1.5.1
+```
+
+For `dish_obstruction_map.py`:
+```shell script
+pip install pypng>=0.0.20
+```
