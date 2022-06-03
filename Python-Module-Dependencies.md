@@ -23,31 +23,31 @@ The documents linked in the prior section generally just boil down to a `pip ins
 
 For base functionality, including the text and sqlite output, using reflection to get the protocol definitions (recommended):
 ```shell script
-pip install grpcio>=1.12.0 protobuf>=3.6.0 yagrc>=1.1.1
+pip install "grpcio>=1.12.0" "protobuf>=3.6.0" "yagrc>=1.1.1"
 ```
 
 For base functionality using [manually generated protocol modules](https://github.com/sparky8512/starlink-grpc-tools/wiki/gRPC-Protocol-Modules) (not recommended, but may be appropriate for some use cases):
 ```shell script
-pip install grpcio>=1.12.0 protobuf>=3.6.0 grpcio-tools>=1.20.0
+pip install "grpcio>=1.12.0" "protobuf>=3.6.0" "grpcio-tools>=1.20.0"
 ```
 however, `grpcio-tools` is not needed for the script run time, only to generate the protocol modules.
 
 For `dish_grpc_influx.py`:
 ```shell script
-pip install influxdb>=5.3.1
+pip install "influxdb>=5.3.1"
 ```
 
 For `dish_grpc_influx2.py`:
 ```shell script
-pip install influxdb_client>=1.23.0
+pip install "influxdb_client>=1.23.0"
 ```
 
 For `dish_grpc_mqtt.py`:
 ```shell script
-pip install paho-mqtt>=1.5.1
+pip install "paho-mqtt>=1.5.1"
 ```
 
 For `dish_obstruction_map.py`:
 ```shell script
-pip install pypng>=0.0.20
+pip install "pypng>=0.0.20"
 ```
