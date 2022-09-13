@@ -2,9 +2,12 @@ This page describes in detail the external Python module dependencies required b
 
 # Required Python modules
 
-The "grpc" scripts require the `grpcio` Python package at runtime and the optional step of generating the gRPC protocol module code requires the `grpcio-tools` package. Information about how to install both can be found at https://grpc.io/docs/languages/python/quickstart/. If you skip generation of the gRPC protocol modules, the scripts will instead require the `yagrc` Python package. Information about how to install that is at https://github.com/sparky8512/yagrc.
+The "grpc" scripts require the `grpcio` Python package at runtime and the optional step of generating the gRPC protocol module code requires the `grpcio-tools` package. Information about how to install both can be found at https://grpc.io/docs/languages/python/quickstart/. If you skip generation of the gRPC protocol modules, the scripts will instead require the `yagrc` Python package. Information about how to install that is at https://github.com/sparky8512/yagrc. Most of the grpc scripts also require the `typing-extensions` module, which can be installed via pip:
+```schell script
+pip install typing-extensions
+```
 
-The `protobuf` Python package should already be installed as a dependency of one of either `grpcio-tools` or `yagrc`, but if you care about the performance of the running scripts, you should try to install a version of the `protobuf` package that has a native-compiled package for your OS and Python version. Notably, the latest versions of the `protobuf` package are often missing Windows binaries for the latest versions of Python, which will result in a much much slower pure Python implementation being installed. It requires a little digging to find which OS and Python versions support native builds, but you can find this info by checking the project's [release history in the PyPI repository](https://pypi.org/project/protobuf/#history), clicking on a specific release, clicking on "Download files", then looking for a `.whl` file that matches your OS, architecture, and Python version. You can then install that specific version via pip, for example:
+The `protobuf` Python package should already be installed as a dependency of one of either `grpcio-tools` or `yagrc`, but if you care about the performance of the running scripts, you should try to install a version of the `protobuf` package that has a native-compiled package for your OS and Python version. Notably, the latest versions of the `protobuf` package are often missing Windows binaries for the latest versions of Python, which will result in a much much slower pure Python implementation being installed. (NOTE: This no longer seems to be the case, but it's still worth checking if performance is important to you.) It requires a little digging to find which OS and Python versions support native builds, but you can find this info by checking the project's [release history in the PyPI repository](https://pypi.org/project/protobuf/#history), clicking on a specific release, clicking on "Download files", then looking for a `.whl` file that matches your OS, architecture, and Python version. You can then install that specific version via pip, for example:
 ```schell script
 pip install protobuf==3.19.1
 ```
@@ -23,12 +26,12 @@ The documents linked in the prior section generally just boil down to a `pip ins
 
 For base functionality, including the text and sqlite output, using reflection to get the protocol definitions (recommended):
 ```shell script
-pip install "grpcio>=1.12.0" "protobuf>=3.6.0" "yagrc>=1.1.1"
+pip install "grpcio>=1.12.0" "protobuf>=3.6.0" "typing-extensions>=4.3.0" "yagrc>=1.1.1"
 ```
 
 For base functionality using [manually generated protocol modules](https://github.com/sparky8512/starlink-grpc-tools/wiki/gRPC-Protocol-Modules) (not recommended, but may be appropriate for some use cases):
 ```shell script
-pip install "grpcio>=1.12.0" "protobuf>=3.6.0" "grpcio-tools>=1.20.0"
+pip install "grpcio>=1.12.0" "protobuf>=3.6.0" "grpcio-tools>=1.20.0" "typing-extensions>=4.3.0"
 ```
 however, `grpcio-tools` is not needed for the script run time, only to generate the protocol modules.
 
