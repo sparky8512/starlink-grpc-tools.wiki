@@ -5,8 +5,8 @@ This step is no longer required, as the grpc scripts can now get the protocol mo
 The grpc scripts require some generated code to support the specific gRPC protocol messages used. These would normally be generated from .proto files that specify those messages, but to date (2020-Dec), SpaceX has not publicly released such files. The gRPC service running on the dish appears to have [server reflection](https://github.com/grpc/grpc/blob/master/doc/server-reflection.md) enabled, though. `grpcurl` can use that to extract a protoset file, and the `protoc` compiler can use that to make the necessary generated code:
 ```shell script
 grpcurl -plaintext -protoset-out dish.protoset 192.168.100.1:9200 describe SpaceX.API.Device.Device
-mkdir src
-cd src
+mkdir out
+cd out
 python3 -m grpc_tools.protoc --descriptor_set_in=../dish.protoset --python_out=. --grpc_python_out=. spacex/api/device/device.proto
 python3 -m grpc_tools.protoc --descriptor_set_in=../dish.protoset --python_out=. --grpc_python_out=. spacex/api/common/status/status.proto
 python3 -m grpc_tools.protoc --descriptor_set_in=../dish.protoset --python_out=. --grpc_python_out=. spacex/api/device/command.proto
@@ -16,14 +16,17 @@ python3 -m grpc_tools.protoc --descriptor_set_in=../dish.protoset --python_out=.
 python3 -m grpc_tools.protoc --descriptor_set_in=../dish.protoset --python_out=. --grpc_python_out=. spacex/api/device/wifi.proto
 python3 -m grpc_tools.protoc --descriptor_set_in=../dish.protoset --python_out=. --grpc_python_out=. spacex/api/device/wifi_config.proto
 python3 -m grpc_tools.protoc --descriptor_set_in=../dish.protoset --python_out=. --grpc_python_out=. spacex/api/device/transceiver.proto
+python3 -m grpc_tools.protoc --descriptor_set_in=../dish.protoset --python_out=. --grpc_python_out=. spacex/api/satellites/network/ut_disablement_codes.proto
+python3 -m grpc_tools.protoc --descriptor_set_in=../dish.protoset --python_out=. --grpc_python_out=. spacex/api/common/protobuf/internal.proto
+python3 -m grpc_tools.protoc --descriptor_set_in=../dish.protoset --python_out=. --grpc_python_out=. spacex/api/telemetron/public/common/time.proto
 ```
-Then move the resulting files to where the Python scripts can find them in the import path, such as in the same directory as the scripts themselves.
+Then move the resulting files (ie: the `spacex` directory) to where the Python scripts can find them in the import path, such as in the same directory as the scripts themselves.
 
 Note that the list of `.proto` files that need to be processed may shrink or grow over time as SpaceX makes changes in the gRPC service protocol. The full list can be pulled from the protoset file, or you can just run the starlink-grpc-tools scripts against them and keep adding any missing ones that result in missing _pb2 modules. It will be easier to find missing _pb2 modules if you uninstall `yagrc` (or just don't install it in the first place, as it is not needed when generating the protocol modules per these instructions).
 
 ## Using extract_protoset.py
 
-The `extract_protoset.py` script can be used in place of `grpcurl` to get the protoset file used in the prior section. Note that this script does require `yagrc` to be installed, contrary to the recommendation in the prior section. Usage for this case is simple:
+The `extract_protoset.py` script can be used in place of `grpcurl` to get the protoset file used in the prior section. Note that this script requires `yagrc` to be installed, contrary to the recommendation in the prior section. Usage for this case is simple:
 ```shell script
 python3 extract_protoset.py -v .
 ```
