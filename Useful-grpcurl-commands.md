@@ -16,6 +16,10 @@ Unstow the dish:
 ```shell script
 grpcurl -plaintext -d {\"dish_stow\":{\"unstow\":true}} 192.168.100.1:9200 SpaceX.API.Device.Device/Handle
 ```
+Get GPS (Lat/Lon/Alt) data from the dish:
+```shell script
+grpcurl -plaintext -emit-defaults -d '{"getLocation":{}}' 192.168.100.1:9200 SpaceX.API.Device.Device/Handle
+```
 
 # Inspecting the Protocol
 
