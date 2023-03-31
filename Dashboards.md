@@ -25,3 +25,7 @@ This one is checked into the repository [here](https://github.com/sparky8512/sta
 
 [starlink-stats.json](https://raw.githubusercontent.com/rzzldzzl/starlink-mon/main/config/grafana/provisioning/dashboards/starlink_stats.json)
 ![image](https://github.com/rzzldzzl/starlink-mon/raw/main/images/ScreenShot_1.png)
+
+## Zabbix Templates for Starlink Dishy monitoring
+
+Zabbix template will be available here :-)
