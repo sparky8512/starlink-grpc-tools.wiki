@@ -28,6 +28,8 @@ This one is checked into the repository [here](https://github.com/sparky8512/sta
 
 ## Zabbix Templates for Starlink Dishy monitoring
 
-* [zabbix-starlink](https://github.com/smejdil/zabbix-starlink), Zabbix
+[zabbix-starlink](https://github.com/smejdil/zabbix-starlink)
+* [starlink-grpc-tools](https://github.com/sparky8512/starlink-grpc-tools), Zabbix
+
 [Template_Starlink_dish.yaml](https://raw.githubusercontent.com/smejdil/zabbix-starlink/main/templates/6.0/Template_Starlink_dish.yaml)
 ![image](https://github.com/smejdil/zabbix-starlink/raw/main/images/Zabbix-Starlink-Detail.png)
