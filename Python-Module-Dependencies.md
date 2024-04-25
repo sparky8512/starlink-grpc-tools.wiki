@@ -18,6 +18,8 @@ The scripts that use [InfluxDB](https://www.influxdata.com/products/influxdb/) f
 
 The `dish_obstruction_map.py` script requires the `pypng` Python package. Information about how to install that can be found at https://pypng.readthedocs.io/en/latest/png.html#installation-and-overview
 
+The `dish_check_update.py` script requires the `croniter` and `python-dateutil` packages, but only if the cron-like loop scheduling option in enabled via command line arg. Those can be installed via `pip`. Some of the other scripts may get this option in the future, at which point, they would have the same requirement if the option is enabled.
+
 Note that the Python package versions available from various Linux distributions (ie: installed via `apt-get` or similar) tend to run a bit behind those available to install via `pip`. While the distro packages should work OK as long as they aren't extremely old, they may not work as well as the later versions.
 
 ## TL;DR
@@ -34,6 +36,8 @@ For base functionality using [manually generated protocol modules](https://githu
 pip install "grpcio>=1.12.0" "protobuf>=3.6.0" "grpcio-tools>=1.20.0" "typing-extensions>=4.3.0"
 ```
 however, `grpcio-tools` is not needed for the script run time, only to generate the protocol modules.
+
+The following scripts have specific requirements in addition to the above-mentioned base requirements:
 
 For `dish_grpc_influx.py`:
 ```shell script
@@ -53,4 +57,9 @@ pip install "paho-mqtt>=1.5.1"
 For `dish_obstruction_map.py`:
 ```shell script
 pip install "pypng>=0.0.20"
+```
+
+For `dish_check_update.py`, if the `--loop-cron` (`-c`) command line option is used:
+```shell script
+pip install "croniter>=1.0.1" "python-dateutil>=2.7.0"
 ```
