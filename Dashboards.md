@@ -33,3 +33,11 @@ This one is checked into the repository [here](https://github.com/sparky8512/sta
 
 [Template_Starlink_dish.yaml](https://raw.githubusercontent.com/smejdil/zabbix-starlink/main/templates/6.0/Template_Starlink_dish.yaml)
 ![image](https://github.com/smejdil/zabbix-starlink/raw/main/images/Zabbix-Starlink-Detail.png)
+
+## Cribl Search Dashboard 
+
+[Cribl-Pack-For-Starlink](https://github.com/PySecNinja/cribl-pack-for-starlink)
+
+![cribl-dashboard-stats](https://github.com/user-attachments/assets/e29cb1ae-9816-4294-922f-e3f9759f47da)
+
+
