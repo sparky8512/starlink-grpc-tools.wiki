@@ -17,13 +17,13 @@ python3 -m grpc_tools.protoc --descriptor_set_in=../dish.protoset --python_out=.
 python3 -m grpc_tools.protoc --descriptor_set_in=../dish.protoset --python_out=. --grpc_python_out=. spacex_api/device/wifi_config.proto
 python3 -m grpc_tools.protoc --descriptor_set_in=../dish.protoset --python_out=. --grpc_python_out=. spacex_api/device/wifi_util.proto
 python3 -m grpc_tools.protoc --descriptor_set_in=../dish.protoset --python_out=. --grpc_python_out=. spacex_api/device/transceiver.proto
-python3 -m grpc_tools.protoc --descriptor_set_in=../dish.protoset --python_out=. --grpc_python_out=. spacex/api/satellites/network/ut_disablement_codes.proto
+python3 -m grpc_tools.protoc --descriptor_set_in=../dish.protoset --python_out=. --grpc_python_out=. spacex_api/satellites/network/ut_disablement_codes.proto
 python3 -m grpc_tools.protoc --descriptor_set_in=../dish.protoset --python_out=. --grpc_python_out=. spacex_api/telemetron/public/common/time.proto
 python3 -m grpc_tools.protoc --descriptor_set_in=../dish.protoset --python_out=. --grpc_python_out=. spacex_api/telemetron/public/integrations/ut_pop_link_report.proto
 python3 -m grpc_tools.protoc --descriptor_set_in=../dish.protoset --python_out=. --grpc_python_out=. spacex_api/device/services/unlock/service.proto
 python3 -m grpc_tools.protoc --descriptor_set_in=../dish.protoset --python_out=. --grpc_python_out=. spacex_api/device/rssi_scan.proto
 ```
-Then move the resulting files (ie: the `spacex_api` and `spacex` directories) to where the Python scripts can find them in the import path, such as in the same directory as the scripts themselves.
+Then move the resulting files (ie: the `spacex_api` directory) to where the Python scripts can find them in the import path, such as in the same directory as the scripts themselves.
 
 Note that the list of `.proto` files that need to be processed may shrink or grow over time as SpaceX makes changes in the gRPC service protocol. The full list can be pulled from the protoset file, or you can just run the starlink-grpc-tools scripts against them and keep adding any missing ones that result in missing _pb2 modules. It will be easier to find missing _pb2 modules if you uninstall `yagrc` (or just don't install it in the first place, as it is not needed when generating the protocol modules per these instructions).
 
